@@ -10,9 +10,9 @@ A static site: no server, no cold start, nothing to wake up.
 
 | Page | Contents |
 | --- | --- |
-| [Story](https://mtbs-wildfires.bikal3.com.np/) | Narrative overview: trends, vegetation recovery, key findings |
+| [Overview](https://mtbs-wildfires.bikal3.com.np/) | Narrative overview: trends, vegetation recovery, key findings |
 | [Research](https://mtbs-wildfires.bikal3.com.np/research) | Statistical analysis: era comparisons, fire weather, largest events, seasonality |
-| [Explorer](https://mtbs-wildfires.bikal3.com.np/explorer) | Interactive map: filter by year, severity, and acreage; click a fire for details |
+| [Explore](https://mtbs-wildfires.bikal3.com.np/explorer) | Interactive map: filter by year and severity (acreage class), search by name; click a fire for details |
 
 ## Overview
 
@@ -61,6 +61,8 @@ the download and the cached weather requests.
 `MAX_YEAR = 2022` in `scripts/preprocess_data.py` caps the dataset. The MTBS
 release now extends to 2025; raising the cap also means widening the era bins in
 `analysis/stats.py` and updating the "38 years" copy in `site/`.
+`tests/test_site_copy.py` fails if a figure written into the Research page no
+longer matches the data.
 
 ## Running Locally
 
@@ -86,9 +88,9 @@ independently of how it is rendered.
 ```
 .
 ├── site/                   # The deployed static site (committed build output)
-│   ├── index.html          #   Story
+│   ├── index.html          #   Overview
 │   ├── research.html       #   Research
-│   ├── explorer.html       #   Explorer
+│   ├── explorer.html       #   Explore
 │   ├── _headers            #   Cloudflare Pages cache rules
 │   └── assets/             #   CSS, JS, vendored libs, generated JSON
 ├── analysis/               # Pure pandas logic, shared by the build and the tests
@@ -122,7 +124,8 @@ Custom domains. Either one alone returns an error.
 ## Tech Stack
 
 - **Plotly.js**: interactive charts (basic bundle, vendored)
-- **Leaflet**: interactive map, canvas renderer (vendored)
+- **Leaflet**: maps on Overview and Explore, canvas renderer (vendored)
+- **USGS The National Map**: topo and satellite basemap tiles (public domain, no API key)
 - **pandas / pyogrio**: data processing
 - **Cloudflare Pages**: hosting
 - **MTBS**: Monitoring Trends in Burn Severity (USGS)
@@ -130,7 +133,7 @@ Custom domains. Either one alone returns an error.
 
 ## A Note on the EVI Figures
 
-The 3-year EVI recovery curves shown on the Story, Research, and Explorer pages
+The 3-year EVI recovery curves shown on the Overview, Research, and Explore pages
 are **illustrative reference values, not computed from this dataset**. The
 per-event EVI work lives in `src/evi.ipynb` and was never wired into the
 pipeline. Every chart built from them is labelled accordingly.
