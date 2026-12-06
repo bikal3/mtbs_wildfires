@@ -6,7 +6,6 @@ const T = {
 };
 
 const SEVERITY_COLORS = { Low: '#22c55e', Medium: '#f97316', High: '#ef4444' };
-const MAP_COLORS      = { Low: '#fbbf24', Medium: '#f97316', High: '#ef4444' };
 
 const PLOT_CONFIG = { displayModeBar: false, responsive: true };
 

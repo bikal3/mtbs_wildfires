@@ -12,7 +12,7 @@ A static site: no server, no cold start, nothing to wake up.
 | --- | --- |
 | [Story](https://mtbs-wildfires.bikal3.com.np/) | Narrative overview: trends, vegetation recovery, key findings |
 | [Research](https://mtbs-wildfires.bikal3.com.np/research) | Statistical analysis: era comparisons, fire weather, largest events, seasonality |
-| [Explorer](https://mtbs-wildfires.bikal3.com.np/explorer) | Interactive map: filter by year, severity, and acreage; click a fire for details |
+| [Explorer](https://mtbs-wildfires.bikal3.com.np/explorer) | Interactive map: filter by year and severity (acreage class), search by name; click a fire for details |
 
 ## Overview
 
@@ -123,6 +123,7 @@ Custom domains. Either one alone returns an error.
 
 - **Plotly.js**: interactive charts (basic bundle, vendored)
 - **Leaflet**: interactive map, canvas renderer (vendored)
+- **USGS The National Map**: topo and satellite basemap tiles (public domain, no API key)
 - **pandas / pyogrio**: data processing
 - **Cloudflare Pages**: hosting
 - **MTBS**: Monitoring Trends in Burn Severity (USGS)
