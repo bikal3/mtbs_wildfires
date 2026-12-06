@@ -1,40 +1,9 @@
-/* Explorer page: full-height map with a results panel. Loaded after app.css and leaflet.css.
-   Barlow is drawn from California highway signs; vendored under the SIL Open Font License. */
-@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/assets/fonts/barlow-400.woff2") format("woff2"); }
-@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("/assets/fonts/barlow-600.woff2") format("woff2"); }
-@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("/assets/fonts/barlow-condensed-600.woff2") format("woff2"); }
-
+/* Explorer page only: full-height map with a results panel. Loaded after app.css and leaflet.css. */
 .explorer {
-  --char: #1b2329;
-  --ash: #59656e;
-  --rule: #d6dcdf;
-  --hover: #eef1f2;
-  /* Light to dark, so severity still reads in order without colour vision. Mirrored in explorer.js. */
-  --low: #e5a02d;
-  --medium: #d2480f;
-  --high: #6f0d1e;
-  --sign: "Barlow Condensed", "Arial Narrow", sans-serif;
-
   height: 100vh; height: 100dvh;
   display: flex; flex-direction: column;
-  color: var(--char);
-  font: 400 15px/1.45 "Barlow", "Helvetica Neue", sans-serif;
+  font-size: 15px; line-height: 1.45;
 }
-.explorer button, .explorer input { font: inherit; color: inherit; }
-.explorer :focus-visible { outline: 2px solid var(--medium); outline-offset: 2px; }
-
-/* ── Top bar ──────────────────────────────────────────────────────────────── */
-.bar {
-  flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 0 20px; background: var(--char);
-  height: 48px; /* whole pixels: a fractional map offset shows seams between tiles */
-}
-.bar a { color: #c3ccd1; text-decoration: none; }
-.bar a:hover { color: #fff; }
-.bar .bar-title { color: #fff; font: 600 20px/1 var(--sign); white-space: nowrap; }
-.bar nav { display: flex; gap: 20px; }
-.bar nav a { line-height: 45px; border-bottom: 3px solid transparent; }
-.bar nav a[aria-current] { color: #fff; border-color: var(--low); }
 
 #main { flex: 1; min-height: 0; display: grid; grid-template-columns: 360px minmax(0, 1fr); }
 
@@ -45,10 +14,6 @@
   border-right: 1px solid var(--rule);
 }
 .panel > * { flex: none; }
-.total { margin: 0; font: 600 26px/1 var(--sign); }
-.total-n { font-size: 68px; line-height: .85; font-variant-numeric: tabular-nums; }
-.total-sub { margin: 8px 0 18px; color: var(--ash); }
-
 .bars { height: 92px; display: flex; align-items: flex-end; }
 .bars div { flex: 1; height: 100%; padding: 0 1px; display: flex; flex-direction: column; justify-content: flex-end; }
 .bars .out { opacity: .22; }
@@ -99,7 +64,7 @@
 .search { width: 100%; padding: 9px 12px; border: 1px solid #8b979e; border-radius: 4px; background: #fff; }
 .search::placeholder { color: var(--ash); }
 
-.list-title { margin: 16px 0 4px; font-size: 14px; font-weight: 400; color: var(--ash); }
+.list-title { margin: 16px 0 4px; font: 400 14px/1.45 "Barlow", sans-serif; color: var(--ash); }
 .fires { list-style: none; margin: 0 -10px; padding: 0; }
 .fires button {
   width: 100%; padding: 7px 10px; border: 0; border-radius: 4px; background: none; cursor: pointer; text-align: left;
@@ -117,9 +82,7 @@
 
 /* ── Map ──────────────────────────────────────────────────────────────────── */
 .stage { position: relative; min-height: 0; }
-.explorer #map { height: 100%; border: 0; border-radius: 0; background: #e9edef; font: inherit; }
-/* Mute the USGS topo sheet so the fires are the only colour on it. */
-.tiles-topo { filter: grayscale(1) contrast(.8) brightness(1.12); opacity: .75; }
+#map { height: 100%; }
 .explorer .leaflet-bar, .explorer .leaflet-control-layers { border: 1px solid #8b979e; box-shadow: none; }
 .explorer .leaflet-control-layers { border-radius: 4px; }
 .explorer .leaflet-tooltip { font: 400 14px/1.3 "Barlow", sans-serif; color: var(--char); }
@@ -136,7 +99,7 @@
 .detail-card dl { margin: 0 0 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
 .detail-card dt { font-size: 13px; color: var(--ash); }
 .detail-card dd { margin: 0; font: 600 24px/1.1 var(--sign); }
-.detail-card h3 { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 15px; font-weight: 600; }
+.detail-card h3 { margin: 0; padding-top: 12px; border-top: 1px solid var(--rule); font: 600 15px/1.45 "Barlow", sans-serif; }
 .detail-card .fine { margin: 2px 0 0; font-size: 13px; color: var(--ash); overflow-wrap: anywhere; }
 .detail-card .close {
   position: absolute; top: 8px; right: 8px; width: 36px; height: 36px; border: 0; border-radius: 4px;
@@ -147,12 +110,9 @@
 /* ── Small screens: map first, page scrolls ───────────────────────────────── */
 @media (max-width: 800px) {
   .explorer { height: auto; }
-  .bar { padding: 0 16px; }
-  .bar .bar-title { font-size: 17px; white-space: normal; }
-  .bar nav { gap: 14px; }
   #main { display: flex; flex-direction: column; }
   .stage { order: -1; }
-  .explorer #map { height: 56vh; height: round(56svh, 2px); }
+  #map { height: 56vh; height: round(56svh, 2px); }
   .panel { overflow: visible; border-right: 0; padding: 20px 16px; }
   .detail-card { position: relative; inset: auto; width: auto; max-height: none; border-radius: 0; box-shadow: none; border-bottom: 1px solid var(--rule); }
 }

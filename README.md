@@ -122,7 +122,7 @@ Custom domains. Either one alone returns an error.
 ## Tech Stack
 
 - **Plotly.js**: interactive charts (basic bundle, vendored)
-- **Leaflet**: interactive map, canvas renderer (vendored)
+- **Leaflet**: maps on Story and Explorer, canvas renderer (vendored)
 - **USGS The National Map**: topo and satellite basemap tiles (public domain, no API key)
 - **pandas / pyogrio**: data processing
 - **Cloudflare Pages**: hosting

@@ -2,7 +2,6 @@
    Cached as immutable: bump ?v= in explorer.html after editing. */
 
 const SEVERITY_ORDER = ['Low', 'Medium', 'High'];
-const SEVERITY_FILL = { Low: '#e5a02d', Medium: '#d2480f', High: '#6f0d1e' }; // mirrors explorer.css
 const LIST_LIMIT = 50;
 
 /** Mirrors analysis.events.format_acres. */
@@ -35,12 +34,6 @@ function computeMapStats(rows) {
   };
 }
 
-/** Marker radius: circle area tracks acreage, clamped to 3..23 px, smaller on phones. */
-const MARKER_SCALE = window.innerWidth <= 800 ? 0.65 : 1;
-function markerRadius(acres) {
-  return MARKER_SCALE * Math.max(3, Math.min(23, Math.sqrt(acres) / 45));
-}
-
 function escapeHTML(text) {
   return String(text).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 }
@@ -62,19 +55,13 @@ function escapeHTML(text) {
   const detail = $('detail');
 
   // ── Map ─────────────────────────────────────────────────────────────────
-  // USGS National Map tiles: public domain, no API key.
-  const usgs = (service, className) => L.tileLayer(
-    'https://basemap.nationalmap.gov/arcgis/rest/services/' + service + '/MapServer/tile/{z}/{y}/{x}', {
-      attribution: 'Map: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS The National Map</a>',
-      maxNativeZoom: 16, maxZoom: 18, className: className,
-    });
-  const topo = usgs('USGSTopo', 'tiles-topo');
+  const topo = usgsTiles('USGSTopo', 'tiles-topo');
 
   // Canvas renderer: 1,000+ SVG circle markers make panning stutter badly.
   // The tolerance gives small markers a finger-sized hit area on touch screens.
   const map = L.map('map', { renderer: L.canvas({ tolerance: L.Browser.mobile ? 8 : 2 }), layers: [topo] })
-    .fitBounds([[32.5, -124.4], [42, -114.1]]);
-  L.control.layers({ 'Topo map': topo, 'Satellite': usgs('USGSImageryOnly', '') }, null,
+    .fitBounds(CALIFORNIA);
+  L.control.layers({ 'Topo map': topo, 'Satellite': usgsTiles('USGSImageryOnly') }, null,
     { position: 'bottomleft', collapsed: false }).addTo(map);
 
   const markerLayer = L.layerGroup().addTo(map);
@@ -95,7 +82,7 @@ function escapeHTML(text) {
     if (fromList) map.setView([e.latitude, e.longitude], Math.max(map.getZoom(), 9));
     markCurrent();
 
-    detail.style.setProperty('--sev', SEVERITY_FILL[e.severity]);
+    detail.style.setProperty('--sev', SEVERITY_COLORS[e.severity]);
     detail.innerHTML =
       '<button class="close" type="button" aria-label="Close">&times;</button>' +
       '<h2>' + escapeHTML(e.event_name) + '</h2>' +
@@ -107,7 +94,7 @@ function escapeHTML(text) {
         '<div><dt>Max temp</dt><dd>' + (e.max_temp_c === null ? 'n/a' : e.max_temp_c + ' °C') + '</dd></div>' +
         '<div><dt>Min humidity</dt><dd>' + (e.min_humidity_pct === null ? 'n/a' : e.min_humidity_pct + '%') + '</dd></div>' +
       '</dl>' +
-      '<h3>Typical vegetation recovery</h3>' +
+      '<h3>Typical vegetation recovery by severity</h3>' +
       '<p class="fine">Illustrative EVI curve, not measured for this fire.</p>' +
       '<div id="detail-evi" class="chart"></div>' +
       '<p class="fine">MTBS ID ' + escapeHTML(e.event_id) + '</p>';
@@ -115,15 +102,7 @@ function escapeHTML(text) {
     detail.scrollTop = 0;
     detail.querySelector('.close').addEventListener('click', closeDetail);
 
-    const chart = $('detail-evi');
-    eviRecoveryChart(chart, stats.evi_recovery, 190);
-    Plotly.relayout(chart, {
-      'title.text': '', margin: { l: 34, r: 6, t: 8, b: 36 }, plot_bgcolor: '#fff',
-      font: { family: 'Barlow, sans-serif', size: 12, color: '#59656e' },
-      'yaxis.title.text': '', showlegend: true,
-      legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom', bgcolor: 'rgba(0,0,0,0)' },
-    });
-    Plotly.restyle(chart, { 'line.color': [SEVERITY_FILL.Low, SEVERITY_FILL.High] });
+    eviRecoveryChart($('detail-evi'), stats.evi_recovery, { height: 210 });
     if (fromList) detail.focus();
   }
 
@@ -174,11 +153,7 @@ function escapeHTML(text) {
 
     markerLayer.clearLayers();
     rows.forEach(e => {
-      L.circleMarker([e.latitude, e.longitude], {
-        radius: markerRadius(e.acres),
-        color: '#fff', weight: 0.75,
-        fillColor: SEVERITY_FILL[e.severity], fillOpacity: 0.85,
-      })
+      fireMarker(e)
         .bindTooltip(escapeHTML(e.event_name) + ' (' + e.year + '), ' + formatAcres(e.acres) + ' acres')
         .on('click', () => select(e, false))
         .addTo(markerLayer);
