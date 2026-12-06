@@ -52,9 +52,9 @@ function markerRadius(acres) {
   const map = L.map('map', { renderer: L.canvas(), preferCanvas: true })
     .setView([37.5, -119.5], 6);
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '&copy; OpenStreetMap contributors &copy; CARTO',
-    maxZoom: 19,
+  L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Map: USGS The National Map',
+    maxNativeZoom: 16, maxZoom: 18,
   }).addTo(map);
 
   const legend = L.control({ position: 'topright' });
