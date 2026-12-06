@@ -90,7 +90,10 @@
 
   <section id="eras">
     <h2>Era comparison</h2>
-    <p>How the wildfire crisis has escalated across three distinct eras.</p>
+    <p>
+      How the wildfire crisis has escalated across three distinct eras. Severity here is a
+      size class: low is under 10,000 acres, medium is 10,000 to 99,999, and high is 100,000 or more.
+    </p>
     <div class="table-scroll">
       <table class="eras">
         <thead><tr><th scope="col">Era</th><th scope="col">Fires</th><th scope="col">Acres</th><th scope="col">Average acres</th><th scope="col">High severity</th></tr></thead>
@@ -103,8 +106,9 @@
   <section id="weather">
     <h2>Fire weather</h2>
     <p>
-      Each dot is one fire event. Higher temperatures and lower humidity are strongly
-      associated with larger, high-severity fires.
+      Each dot is one fire event. Larger fires burned in slightly drier air: median minimum
+      humidity was 8% for high-severity fires and 10.5% for low-severity ones. Temperature
+      shows no clear link to fire size.
     </p>
     <div id="chart-scatter" class="chart"></div>
     <div id="chart-humidity" class="chart"></div>
@@ -121,18 +125,19 @@
   <section id="findings">
     <h2>Key findings</h2>
     <ul class="findings">
-      <li>High-severity burn area represents <span data-stat="research.pct_high">-</span>% of all
-        California wildfire events in the dataset. Severe events (&gt;100,000 acres)
-        have become increasingly frequent after 2000.</li>
-      <li>EVI recovery analysis suggests high-severity burned areas reach only ~36% of
-        pre-fire vegetation levels after 3 years, compared to &gt;58% for low-severity
-        areas. (Illustrative reference figures.)</li>
-      <li>Weather data from the Open-Meteo archive shows fire events with max daily
-        temperatures above 35°C and minimum relative humidity below 15% correspond to
-        the highest severity outcomes in the dataset.</li>
-      <li>Fire season has shifted and expanded. Events now ignite year-round, with
-        October–November fires (driven by Santa Ana and Diablo winds) producing some
-        of the most destructive outcomes despite lower peak summer temperatures.</li>
+      <li>High-severity fires (100,000 acres or more) are <span data-stat="research.pct_high">-</span>% of
+        all fires but 39% of all acres burned. There were 3 in 1984–1999, 10 in 2000–2009,
+        and 26 in 2010–2022.</li>
+      <li>Three years after a high-severity fire, vegetation is back to about 64% of its pre-fire
+        level, while low-severity areas return to slightly above it.
+        (Illustrative reference figures, not computed from this dataset.)</li>
+      <li>Fire size tracks dry air more than heat. Humidity fell below 15% during 97% of
+        high-severity fires, against 75% of low-severity ones. Median peak temperatures were
+        nearly the same: 33.6°C and 34.2°C.</li>
+      <li>Fires have become more concentrated in summer: 82% started in June–September in
+        2010–2022, up from 76% in 1984–1999. Later fires still matter. Five of the 39
+        high-severity fires, including Cedar (2003), Thomas (2017), and Camp (2018), started
+        between October and December.</li>
     </ul>
   </section>
 
