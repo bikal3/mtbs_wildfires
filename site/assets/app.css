@@ -60,12 +60,12 @@ p { margin: 0 0 16px; max-width: 62ch; }
 .button.solid { background: var(--char); color: #fff; }
 .button.solid:hover { background: #35424b; }
 
-/* ── Map, shared by Story and Explorer ────────────────────────────────────── */
+/* ── Map, shared by Overview and Explore ────────────────────────────────────── */
 /* Mute the USGS topo sheet so the fires are the only colour on it. */
 .tiles-topo { filter: grayscale(1) contrast(.8) brightness(1.12); opacity: .75; }
 .leaflet-container.fire-map { background: #e9edef; font: inherit; font-size: 15px; }
 
-/* ── Story: a text column beside a figure, one rule running down the page ──── */
+/* ── Overview: a text column beside a figure, one rule running down the page ──── */
 .split { display: grid; grid-template-columns: 440px minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
 .split > .text { padding: 56px var(--pad); border-right: 1px solid var(--rule); }
 .split > .figure { padding: 56px var(--pad); min-width: 0; }
